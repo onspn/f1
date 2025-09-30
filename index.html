@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redirect to form</title>
+</head>
+<body>
+<p>Generating GUID and redirecting…</p>
+
+
+<script>
+// Generate RFC4122 v4 GUID
+function generateGuidV4() {
+// from: https://stackoverflow.com/a/2117523 (UUID v4)
+return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+return v.toString(16);
+});
+}
+
+
+(function() {
+var guid = generateGuidV4();
+
+
+// Change this to your destination domain and parameter name if desired
+var destination = 'https://docs.google.com/forms/d/e/1FAIpQLSf9fgPE-f-ousAmidQ0YBy--1IQcujJBiOUFFWW98hiB3FVOA/viewform?usp=pp_url&entry.1407282029=';
+var paramName = 'guid';
+
+
+// Build URL with encoded parameter
+var url = destination + encodeURIComponent(guid);
+
+
+// Use replace() so the generated page is not stored in history
+window.location.replace(url);
+})();
+</script>
+</body>
+</html>
