@@ -8,30 +8,27 @@
 <body>
 
 <script>
-// Generate RFC4122 v4 GUID
-function generateGuidV4() {
-// from: https://stackoverflow.com/a/2117523 (UUID v4)
-return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
-return v.toString(16);
-});
+function generateID() {
+  // Generate two uppercase letters (A-Z)
+  let letters = '';
+  for (let i = 0; i < 2; i++) {
+    const charCode = 65 + Math.floor(Math.random() * 26); // ASCII A=65 to Z=90
+    letters += String.fromCharCode(charCode);
+  }
+
+  // Generate five digits (0-9)
+  let digits = '';
+  for (let i = 0; i < 5; i++) {
+    digits += Math.floor(Math.random() * 10);
+  }
+
+  return letters + digits;
 }
 
-
 (function() {
-var guid = generateGuidV4();
-
-
-// Change this to your destination domain and parameter name if desired
+var my_id = generateID();
 var destination = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAO__YZgWAZURUxEMlRJUVZJQ09JU1VNWUs1U0NBUkRVQS4u&re7f7aba016514c7894db2d04eb8ed21b=';
-var paramName = 'guid';
-
-
-// Build URL with encoded parameter
-var url = destination + encodeURIComponent(guid);
-
-
-// Use replace() so the generated page is not stored in history
+var url = destination + encodeURIComponent(my_id);
 window.location.replace(url);
 })();
 </script>
